@@ -138,6 +138,39 @@ Therefore:
 
 ---
 
+## Impossible Cycle Sizes
+
+A crucial constraint in derangements: **(N-1)-cycles are impossible**.
+
+**Why?** If N-1 people form a cycle, the remaining person must map to someone. But:
+- Every position in the (N-1)-cycle is already "taken" (each person maps to the next)
+- The only remaining option is for the last person to map to themselves
+- This creates a fixed point, violating the derangement property
+
+Therefore, valid cycle sizes in a derangement of N elements are: **{2, 3, ..., N-2, N}**
+
+This leads to a **non-monotonic cycle size distribution**. For N=10:
+
+```
+Size  Probability
+  2   0.247  ████████████████████████
+  3   0.165  ████████████████
+  4   0.124  ████████████
+  5   0.099  █████████
+  6   0.084  ████████
+  7   0.064  ██████        ← local minimum
+  8   0.084  ████████      ← uptick!
+  9   0.000                ← impossible
+ 10   0.134  █████████████ ← spike!
+```
+
+The uptick at size 8 and spike at size 10 occur because:
+- $D_2 = 1$: An 8-cycle leaves 2 people who can swap (valid)
+- $D_0 = 1$: A 10-cycle uses everyone (valid)
+- $D_1 = 0$: A 9-cycle leaves 1 person who must self-loop (invalid)
+
+---
+
 ## Probability of a Single Cycle
 
 A particularly interesting quantity is the probability that everyone ends up in one gift-giving loop.
